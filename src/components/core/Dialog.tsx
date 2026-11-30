@@ -4,6 +4,7 @@ import Button from './Button';
 export interface DialogButton {
   label: string;
   onClick: () => void;
+  disabled?: boolean;
 }
 
 export interface DialogProps {
@@ -67,12 +68,20 @@ function Dialog({
         )}
         <div className="ButtonRow">
           {primaryButton && (
-            <Button variant="text" onClick={primaryButton.onClick}>
+            <Button
+              variant="text"
+              onClick={primaryButton.onClick}
+              disabled={primaryButton.disabled}
+            >
               {primaryButton.label}
             </Button>
           )}
           {secondaryButton && (
-            <Button variant="secondary" onClick={secondaryButton.onClick}>
+            <Button
+              variant="secondary"
+              onClick={secondaryButton.onClick}
+              disabled={secondaryButton.disabled}
+            >
               {secondaryButton.label}
             </Button>
           )}

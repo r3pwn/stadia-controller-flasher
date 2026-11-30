@@ -7,7 +7,8 @@ export interface InstructionCardProps {
   /** Image URL (e.g. an imported SVG) shown in the DiagramAndMeta row */
   diagramSrc?: string;
   diagramAlt?: string;
-  title: string;
+  /** May be rich (e.g. embedded ControllerButtons), as in the reference */
+  title: ReactNode;
   titleAriaLabel?: string;
   metatext?: ReactNode;
 }
