@@ -1,4 +1,2 @@
-allowBuilds:
-  '@swc/core': true
 minimumReleaseAgeExclude:
   - eslint-plugin-jsdoc@65.6.1
