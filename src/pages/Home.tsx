@@ -35,7 +35,11 @@ export default function Home({
             {'\u00a0'}down
           </p>
           <div className="ButtonAndMetatext">
-            <Button icon="arrow_right_alt" onClick={onStart}>
+            <Button
+              id="main-call-to-action"
+              icon="arrow_right_alt"
+              onClick={onStart}
+            >
               Flash your controller
             </Button>
             <div className="Metatext">
