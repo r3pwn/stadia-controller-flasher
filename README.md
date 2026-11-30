@@ -12,9 +12,11 @@ The utility is automatically built and hosted on github pages at this address ht
 
 ## Run it locally
 
-To run the utility write open up your terminal and install all node modules by typing in `npm install`.
+This is a [pnpm](https://pnpm.io) workspace. The UI lives in `packages/ui` and the WebUSB/WebHID device layer in `packages/webusb`.
 
-Serve the utility by running `npm run serve` then open the site on https://localhost:5000
+Install all dependencies by typing in `pnpm install`.
+
+Serve the utility by running `pnpm dev` then open the site on https://localhost:3000
 
 The app has been changed to allow the controller to be flashed with Bruce firmware and revert with the latest Gotham build (which has been never released).
 
