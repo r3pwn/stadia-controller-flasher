@@ -2,7 +2,6 @@
   "name": "stadia-controller-flasher",
   "version": "0.1.0",
   "description": "Google Stadia Controller flasher utility",
-  "main": "index.js",
   "author": "Luigi Mannoni <hello@luigimannoni.com>",
   "license": "MIT",
   "scripts": {
@@ -10,44 +9,24 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "serve:reference": "ssl-serve --ssl ./reference/stadia.google.com/controller",
-    "serve:custom": "ssl-serve --ssl ./reference/stadia.google.com/custom",
-    "pkg": "rm -rf dist && mkdir -p dist && pkg --compress GZip ."
+    "serve:custom": "ssl-serve --ssl ./reference/stadia.google.com/custom"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react-swc": "^4.3.3",
-    "eslint": "^8.32.0",
+    "eslint": "^10.16.0",
     "eslint-config-google": "^0.14.0",
-    "finalhandler": "^1.2.0",
-    "pkg": "^5.8.0",
-    "serve-static": "^1.15.0",
+    "eslint-plugin-jsdoc": "^65.6.1",
+    "globals": "^17.14.0",
     "ssl-serve": "^6.5.8",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"
   },
   "engines": {
-    "npm": ">=8.15.0",
-    "node": "^20.19.0 || >=22.12.0"
-  },
-  "bin": "src/bin.js",
-  "pkg": {
-    "assets": [
-      "src/assets/**.svg",
-      "src/data/*.bin",
-      "src/app.css",
-      "src/index.html"
-    ],
-    "scripts": [
-      "src/controller/*.js",
-      "src/app.js"
-    ],
-    "targets": [
-      "node16-win-x64",
-      "node16-linux-x64",
-      "node16-macos"
-    ],
-    "outputPath": "dist"
+    "node": "^20.19.0 || >=22.12.0",
+    "pnpm": ">=12"
   },
   "dependencies": {
     "react": "^19.3.1",
