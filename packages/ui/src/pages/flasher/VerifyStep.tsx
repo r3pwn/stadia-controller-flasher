@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Button from '../../components/core/Button';
-import DialogImageWithTipAndHelpText from '../../components/core/DialogImageWithTipAndHelpText';
+import { Button, DialogImageWithTipAndHelpText, StandaloneDiagram } from '@stadia/react-ui';
 import ErrorContent from '../../components/ErrorContent';
-import StandaloneDiagram from '../../components/core/StandaloneDiagram';
 import StepScreen from '../../components/StepScreen';
 import { verifyDialogSrc } from '../../assets/locale-assets';
 import plugInDiagram from '../../assets/Verify_Plug_in_controller.svg';

@@ -1,4 +1,4 @@
-import ProgressCircle from './core/ProgressCircle';
+import { ProgressCircle } from '@stadia/react-ui';
 
 export interface LoadingContentProps {
   /** Major line, labelled to the progress circle in the original */

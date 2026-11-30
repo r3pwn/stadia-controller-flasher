@@ -1,6 +1,4 @@
-import Button from '../components/core/Button';
-import FaqItem from '../components/core/FaqItem';
-import KeyThingCard from '../components/core/KeyThingCard';
+import { Button, FaqItem, KeyThingCard } from '@stadia/react-ui';
 import heroImage1x from '../assets/controller-1x.webp';
 import heroImage2x from '../assets/controller-2x.webp';
 import logoMark from '../assets/logo-mark.svg';

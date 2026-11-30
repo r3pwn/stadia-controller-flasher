@@ -1,7 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import Button from '../../components/core/Button';
-import ButtonStack from '../../components/core/ButtonStack';
-import DialogImageWithTipAndHelpText from '../../components/core/DialogImageWithTipAndHelpText';
+import { Button, ButtonStack, DialogImageWithTipAndHelpText } from '@stadia/react-ui';
 import StepScreen from '../../components/StepScreen';
 import finishBluetooth from '../../assets/Finish_Bluetooth_enabled.svg';
 import { useFlasher } from '../../state/FlasherContext';

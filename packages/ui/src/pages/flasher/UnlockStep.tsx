@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import ControllerButton from '../../components/core/ControllerButton';
-import InstructionCard from '../../components/core/InstructionCard';
+import { ControllerButton, InstructionCard } from '@stadia/react-ui';
 import StepScreen from '../../components/StepScreen';
 import unlockUnplug from '../../assets/Unlock_Unplug.svg';
 import unlockOptionPlug from '../../assets/Unlock_Option_Plug.svg';

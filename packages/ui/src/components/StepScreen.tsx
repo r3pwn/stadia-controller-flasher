@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Stepper, { Step, type StepState } from './Stepper';
-import Button from './core/Button';
+import { Button } from '@stadia/react-ui';
 import WizardPanel from './WizardPanel';
 
 const STEP_LABELS = ['Verify', 'Unlock', 'Download', 'Install'];

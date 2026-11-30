@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import Button from '../../components/core/Button';
-import DialogImageWithTipAndHelpText from '../../components/core/DialogImageWithTipAndHelpText';
+import { Button, DialogImageWithTipAndHelpText } from '@stadia/react-ui';
 import ErrorContent from '../../components/ErrorContent';
 import LoadingContent from '../../components/LoadingContent';
 import StepScreen from '../../components/StepScreen';

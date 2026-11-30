@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import Dialog from '../../components/core/Dialog';
+import { Dialog } from '@stadia/react-ui';
 import { useFlasher } from '../../state/FlasherContext';
 
 const TERMS_URL = 'https://policies.google.com/terms';

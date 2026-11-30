@@ -1,8 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import Button from '../../components/core/Button';
-import DialogImageWithTipAndHelpText from '../../components/core/DialogImageWithTipAndHelpText';
+import { Button, DialogImageWithTipAndHelpText, ProgressBar } from '@stadia/react-ui';
 import ErrorContent from '../../components/ErrorContent';
-import ProgressBar from '../../components/core/ProgressBar';
 import StepScreen from '../../components/StepScreen';
 import { installDialogSrc } from '../../assets/locale-assets';
 import { useFlasher } from '../../state/FlasherContext';

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import logoDark from '../assets/logo-dark.svg';
-import Button from './core/Button';
+import { Button } from '@stadia/react-ui';
 
 export interface TopNavProps {
   productName?: string;

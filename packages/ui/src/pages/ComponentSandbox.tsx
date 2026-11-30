@@ -1,16 +1,6 @@
 import { useState } from 'react';
-import ActionCard from '../components/core/ActionCard';
-import Button from '../components/core/Button';
-import ButtonStack from '../components/core/ButtonStack';
-import ControllerButton from '../components/core/ControllerButton';
-import Dialog from '../components/core/Dialog';
-import IconButton from '../components/core/IconButton';
-import InstructionCard from '../components/core/InstructionCard';
-import KeyThingCard from '../components/core/KeyThingCard';
+import { ActionCard, Button, ButtonStack, ControllerButton, Dialog, IconButton, InstructionCard, KeyThingCard, ProgressBar, ProgressCircle, Scrim } from '@stadia/react-ui';
 import LoadingContent from '../components/LoadingContent';
-import ProgressCircle from '../components/core/ProgressCircle';
-import ProgressBar from '../components/core/ProgressBar';
-import Scrim from '../components/core/Scrim';
 import Stepper, { Step } from '../components/Stepper';
 import TopNav from '../components/TopNav';
 import Footer from '../components/Footer';

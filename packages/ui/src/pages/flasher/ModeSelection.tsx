@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import ActionCard from '../../components/core/ActionCard';
-import Button from '../../components/core/Button';
+import { ActionCard, Button } from '@stadia/react-ui';
 import WizardPanel from '../../components/WizardPanel';
 import { useFlasher } from '../../state/FlasherContext';
 
