@@ -48,8 +48,8 @@ function Shell() {
             <Route path="/component-sandbox" element={<ComponentSandbox />} />
           </Routes>
         </main>
+        <Footer />
       </div>
-      <Footer />
     </div>
   );
 }
