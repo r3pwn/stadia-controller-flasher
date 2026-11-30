@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "WebUSB / WebHID device layer for the Stadia Controller flasher",
-  "author": "Luigi Mannoni <hello@luigimannoni.com>",
+  "author": "Greg Willard <gwillard@r3pwn.com>",
   "license": "MIT",
   "type": "module",
   "main": "src/index.ts",
