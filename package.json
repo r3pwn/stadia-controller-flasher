@@ -14,21 +14,21 @@
     "pkg": "rm -rf dist && mkdir -p dist && pkg --compress GZip ."
   },
   "devDependencies": {
-    "@types/react": "^18.0.27",
-    "@types/react-dom": "^18.0.10",
-    "@vitejs/plugin-react-swc": "^3.0.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react-swc": "^4.3.3",
     "eslint": "^8.32.0",
     "eslint-config-google": "^0.14.0",
     "finalhandler": "^1.2.0",
     "pkg": "^5.8.0",
     "serve-static": "^1.15.0",
     "ssl-serve": "^6.5.8",
-    "typescript": "^4.9.4",
-    "vite": "^4.0.4"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
   },
   "engines": {
     "npm": ">=8.15.0",
-    "node": ">=v16.17.0"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "bin": "src/bin.js",
   "pkg": {
@@ -50,7 +50,8 @@
     "outputPath": "dist"
   },
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
-  }
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
 }
