@@ -1,11 +1,24 @@
-import { useState } from 'react'
-import './App.css'
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+import ComponentSandbox from './pages/ComponentSandbox';
 
-function App() {
-
+function Home() {
   return (
-    <div>hello</div>
-  )
+    <div style={{ textAlign: 'center', paddingTop: 96 }}>
+      <h1>Stadia Controller Flasher</h1>
+      <p>
+        <Link to="/component-sandbox">Component sandbox</Link>
+      </p>
+    </div>
+  );
 }
 
-export default App
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/component-sandbox" element={<ComponentSandbox />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
