@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/core/Button';
 import DialogImageWithTipAndHelpText from '../../components/core/DialogImageWithTipAndHelpText';
+import ErrorContent from '../../components/ErrorContent';
+import LoadingContent from '../../components/LoadingContent';
 import StepScreen from '../../components/StepScreen';
 import { downloadDialogSrc } from '../../assets/locale-assets';
 import { useFlasher } from '../../state/FlasherContext';
@@ -21,13 +23,18 @@ const DOWNLOAD_TIP =
   '\u201cUSB COMPOSITE DEVICE\u201d.';
 
 /**
- * Step 3 (reference `ok`/`pk`). "Allow Chrome to download" is the WebUSB stub —
- * it advances to Install. The Next button stays disabled, as in the reference
+ * Step 3 (reference `ok`/`pk`). "Allow Chrome to download" runs the real
+ * WebUSB flash (reference `selectController`): it requests the HID device,
+ * then follows the download → install → done transitions. While the download
+ * phase is running, the content switches to the loading view and the bottom
+ * bar is hidden, as in the reference; a still-locked controller bounces back
+ * to the Unlock step. The Next button stays disabled, as in the reference
  * (progress happens via the device button), and "Back to Unlock step" returns.
  */
 function DownloadStep() {
-  const { state, dispatch } = useFlasher();
+  const { state, dispatch, startFlash } = useFlasher();
   const navigate = useNavigate();
+  const downloading = state.flashPhase === 'download';
 
   return (
     <StepScreen
@@ -39,6 +46,7 @@ function DownloadStep() {
       }
       subtitle={'Select your controller in the Chrome device list again, then click \u201cConnect.\u201d\nThis checks that your controller is unlocked, then starts downloading to the controller.'}
       onExit={() => navigate('/')}
+      showBottomBar={!downloading}
       extraRightButtons={
         <Button
           variant="outlined"
@@ -49,24 +57,36 @@ function DownloadStep() {
         </Button>
       }
       content={
-        <div className="PanelContent GridSpan6Center GridSmSpanFull GridXsSpanFull">
-          <div className="PanelTopButtonRow">
-            <Button
-              variant="secondary"
-              initialFocus
-              onClick={() => dispatch({ type: 'download-next' })}
-            >
-              Allow Chrome to download
-            </Button>
+        downloading ? (
+          <div className="PanelContent GridSpan6Center GridSmSpanFull GridXsSpanFull">
+            <LoadingContent
+              major={
+                state.mode === 'bruce'
+                  ? 'Downloading Bluetooth mode update. Don’t unplug your controller.'
+                  : 'Downloading Wi-Fi mode. Don’t unplug your controller.'
+              }
+              minor="This will only take a moment..."
+            />
           </div>
-          <DialogImageWithTipAndHelpText
-            src={downloadDialogSrc()}
-            alt={DOWNLOAD_ALT}
-            tipText={DOWNLOAD_TIP}
-            helpText="No compatible devices found? The controller may still be locked. Go back to the Unlock step and\u00a0try\u00a0again."
-            aspectRatio={1.9722650231124808}
-          />
-        </div>
+        ) : (
+          <div className="PanelContent GridSpan6Center GridSmSpanFull GridXsSpanFull">
+            {state.flashError && (
+              <ErrorContent>{state.flashError}</ErrorContent>
+            )}
+            <div className="PanelTopButtonRow">
+              <Button variant="secondary" initialFocus onClick={startFlash}>
+                Allow Chrome to download
+              </Button>
+            </div>
+            <DialogImageWithTipAndHelpText
+              src={downloadDialogSrc()}
+              alt={DOWNLOAD_ALT}
+              tipText={DOWNLOAD_TIP}
+              helpText="No compatible devices found? The controller may still be locked. Go back to the Unlock step and try again."
+              aspectRatio={1.9722650231124808}
+            />
+          </div>
+        )
       }
     />
   );

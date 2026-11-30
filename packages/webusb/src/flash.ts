@@ -5,6 +5,13 @@ import { HidDeviceDisconnectedError } from './errors';
 import type { FirmwareBuild, HwTier, ProgressCallback } from './types';
 
 /**
+ * The coarse phase of a flash, so a UI that splits the flash across a
+ * "Download" and an "Install" screen can follow along (the reference
+ * `selectController` is a single device operation).
+ */
+export type FlashPhase = 'download' | 'install';
+
+/**
  * The outcome of a flash attempt (reference `selectController` +
  * `getFlashloader`/`xm`).
  */
@@ -26,6 +33,8 @@ export interface FlashOptions {
   serialNumber?: string;
   /** Progress (0-100) during the firmware upload. */
   onProgress?: ProgressCallback;
+  /** Notified when the flash crosses from the download to the install phase. */
+  onPhase?: (phase: FlashPhase) => void;
 }
 
 /**
@@ -71,6 +80,7 @@ async function uploadFlashloader(
   options: FlashOptions,
 ): Promise<FlashOutcome> {
   try {
+    options.onPhase?.('download');
     const flashloader = await getFirmwareURL('restricted_ivt_flashloader.bin');
     console.log('flashloader image is ' + flashloader.byteLength + ' bytes');
     await Promise.all([
@@ -78,6 +88,7 @@ async function uploadFlashloader(
       getFirmwareForMode(options.mode, options.tier),
       new Promise((resolve) => setTimeout(resolve, 2000)),
     ]);
+    options.onPhase?.('install');
     return { type: 'complete' };
   } catch (err) {
     if (err instanceof HidDeviceDisconnectedError) {
@@ -97,9 +108,11 @@ async function uploadFirmware(
   options: FlashOptions,
 ): Promise<FlashOutcome> {
   try {
+    options.onPhase?.('download');
     const expectedBuild = BUILD_NUMBERS[options.mode];
     const firmware = await getFirmwareForMode(options.mode, options.tier);
     console.log('Firmware image is ' + firmware.byteLength + ' bytes');
+    options.onPhase?.('install');
     await connection.uploadFirmware(firmware, (p) =>
       options.onProgress?.(Math.min(Math.max(p, 0), 100)),
     );

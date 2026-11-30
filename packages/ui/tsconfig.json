@@ -13,6 +13,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "types": ["w3c-web-usb", "w3c-web-hid"],
     "jsx": "react-jsx"
   },
   "include": ["src", "vite-env.d.ts"],

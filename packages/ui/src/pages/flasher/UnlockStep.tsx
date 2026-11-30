@@ -30,14 +30,14 @@ function UnlockStep() {
           <InstructionCard
             icon="1"
             diagramSrc={unlockUnplug}
-            diagramAlt="A Stadia Controller with the USB cord being unplugged out of the controller\u2019s USB port."
+            diagramAlt="A Stadia Controller with the USB cord being unplugged out of the controller’s USB port."
             title="Unplug your controller to power it off"
             metatext="If it turns on again, hold the Stadia button for 4 seconds to power it off."
           />
           <InstructionCard
             icon="2"
             diagramSrc={unlockOptionPlug}
-            diagramAlt="A Stadia Controller with the Menu button being held down, while a USB cord is being plugged into the controller\u2019s USB port. The menu button is the top-left button on the front face of the controller, closest to the directional pad."
+            diagramAlt="A Stadia Controller with the Menu button being held down, while a USB cord is being plugged into the controller’s USB port. The menu button is the top-left button on the front face of the controller, closest to the directional pad."
             title={
               <>
                 Hold{' '}
@@ -85,7 +85,7 @@ function UnlockStep() {
               </>
             }
             titleAriaLabel="Press the Menu button, the Google Assistant button, the A button, and the Y button at the same time"
-            metatext="There won\u2019t be any controller feedback. Go to the next step to confirm it unlocked."
+            metatext="There won’t be any controller feedback. Go to the next step to confirm it unlocked."
           />
         </div>
       }

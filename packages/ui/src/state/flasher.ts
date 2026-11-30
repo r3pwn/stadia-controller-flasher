@@ -1,11 +1,11 @@
 // Wizard state machine for the /flash flow.
 //
 // Mirrors the reference APP_CONFIG + action map (selectBruce/checkMode/
-// agreeToTerms/verifyController/selectControllerUsbDevice). WebUSB actions are
-// stubbed: "Allow Chrome to verify" advances straight to Unlock, and the
-// Unlock/Download/Install "Next" buttons chain the steps.
+// agreeToTerms/verifyController/selectControllerUsbDevice). The Verify and
+// Download steps drive the real @stadia/webusb device calls (the async
+// wrappers live in FlasherContext); this reducer only tracks their results.
 
-export type Mode = 'bruce' | null; // null = "check mode and updates"
+import type { Mode, HwTier, FlashPhase } from '@stadia/webusb';
 
 export type Step =
   | 'mode-select'
@@ -27,6 +27,14 @@ export interface FlasherState {
   termsDialogOpen: boolean;
   step: Step;
   verifyPhase: VerifyPhase;
+  /** The verification result, kept for the flash (serial + tier) */
+  verified: { serialNumber: string; tier: HwTier } | null;
+  /** The flash lifecycle: idle, downloading, or installing */
+  flashPhase: FlashPhase | 'idle';
+  /** Firmware upload progress (0-100), or null when never reported */
+  flashProgress: number | null;
+  /** An error message to show on the current screen, or null */
+  flashError: string | null;
 }
 
 export const initialState: FlasherState = {
@@ -36,6 +44,10 @@ export const initialState: FlasherState = {
   termsDialogOpen: false,
   step: 'mode-select',
   verifyPhase: 'plug-in',
+  verified: null,
+  flashPhase: 'idle',
+  flashProgress: null,
+  flashError: null,
 };
 
 export type FlasherAction =
@@ -51,15 +63,23 @@ export type FlasherAction =
   | { type: 'close-terms-dialog' }
   // verifyController: Y(Oj, { C })
   | { type: 'verify-continue' }
-  // selectControllerUsbDevice — WebUSB stub: advance to Unlock
-  | { type: 'verify-allow' }
-  // unlock "Next" (uploadFlashloader) — stub: advance to Download
+  // verifyController resolved with a usable result — store serial + tier, advance to Unlock
+  | { type: 'verify-success'; serialNumber: string; tier: HwTier }
+  // verifyController resolved with an error — show the message, stay on the screen
+  | { type: 'verify-error'; message: string }
+  // unlock "Next" (uploadFlashloader) — the physical unlock was done, advance to Download
   | { type: 'unlock-next' }
-  // download "Next" — stub: advance to Install
-  | { type: 'download-next' }
-  // install "Allow Chrome to install" — WebUSB stub: advance to the done screen
-  | { type: 'install-finish' }
-  // download "Back to Unlock step" (enterSdpMode) — stub: go back to Unlock
+  // flashController started — the device prompt is up, downloading
+  | { type: 'flash-start' }
+  // flashController crossed into the install phase
+  | { type: 'flash-phase'; phase: FlashPhase }
+  // firmware upload progress tick
+  | { type: 'flash-progress'; progress: number }
+  // flashController failed — reset the phase, show the message on the current screen
+  | { type: 'flash-error'; message: string }
+  // flashController succeeded — the done screen
+  | { type: 'flash-complete' }
+  // download "Back to Unlock step" (enterSdpMode) — go back to Unlock
   | { type: 'back-to-unlock' }
   // "Update another Stadia Controller" (selectAction) — restart at mode selection,
   // keeping the ToS acceptance, as in the reference (Ca persists)
@@ -98,14 +118,34 @@ export function flasherReducer(
       return { ...state, termsDialogOpen: false, termsAccepted: false };
     case 'verify-continue':
       return { ...state, verifyPhase: 'allow' };
-    case 'verify-allow':
-      return { ...state, step: 'unlock' };
+    case 'verify-success':
+      return {
+        ...state,
+        verified: {
+          serialNumber: action.serialNumber,
+          tier: action.tier,
+        },
+        step: 'unlock',
+        flashError: null,
+      };
+    case 'verify-error':
+      return { ...state, flashError: action.message };
     case 'unlock-next':
       return { ...state, step: 'download' };
-    case 'download-next':
-      return { ...state, step: 'install' };
-    case 'install-finish':
-      return { ...state, step: 'done' };
+    case 'flash-start':
+      return { ...state, flashPhase: 'download', flashProgress: 0, flashError: null };
+    case 'flash-phase':
+      return {
+        ...state,
+        flashPhase: action.phase,
+        ...(action.phase === 'install' ? { step: 'install' } : {}),
+      };
+    case 'flash-progress':
+      return { ...state, flashProgress: action.progress };
+    case 'flash-error':
+      return { ...state, flashPhase: 'idle', flashError: action.message };
+    case 'flash-complete':
+      return { ...state, step: 'done', flashPhase: 'idle', flashProgress: 100 };
     case 'back-to-unlock':
       return { ...state, step: 'unlock' };
     case 'restart':

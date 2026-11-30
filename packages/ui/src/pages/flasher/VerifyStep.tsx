@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/core/Button';
 import DialogImageWithTipAndHelpText from '../../components/core/DialogImageWithTipAndHelpText';
+import ErrorContent from '../../components/ErrorContent';
 import StandaloneDiagram from '../../components/core/StandaloneDiagram';
 import StepScreen from '../../components/StepScreen';
 import { verifyDialogSrc } from '../../assets/locale-assets';
@@ -24,20 +26,26 @@ const VERIFY_TIP =
 /**
  * Step 1 (reference `Lj`/`Mj` plug-in phase, `Oj`/`Pj` allow phase). The
  * stepper is "flasher" when a mode is selected and "empty" for a mode check.
- * "Allow Chrome to verify" is the WebUSB stub — it advances to Unlock.
+ * "Allow Chrome to verify" runs the real WebUSB verify pass; a usable bruce
+ * result advances to Unlock, anything else shows a message on this screen.
  */
 function VerifyStep() {
-  const { state, dispatch } = useFlasher();
+  const { state, dispatch, startVerify } = useFlasher();
   const navigate = useNavigate();
+  const [verifying, setVerifying] = useState(false);
   const exit = () => navigate('/');
   const stepperMode = state.mode ? 'flasher' : 'empty';
+  const allowVerify = () => {
+    setVerifying(true);
+    startVerify().finally(() => setVerifying(false));
+  };
 
   if (state.verifyPhase === 'plug-in') {
     return (
       <StepScreen
         stepNumber={1}
         title="First, plug your Stadia Controller into your computer"
-        subtitle="Make sure your controller has been charged for 30 minutes, and you\u2019re using a USB data cable."
+        subtitle="Make sure your controller has been charged for 30 minutes, and you’re using a USB data cable."
         stepperMode={stepperMode}
         nextLabel="Continue"
         onNext={() => dispatch({ type: 'verify-continue' })}
@@ -59,17 +67,21 @@ function VerifyStep() {
     <StepScreen
       stepNumber={1}
       title="Allow Chrome to verify your controller"
-      subtitle="This opens a device list by your URL bar. Select your controller in the list, then click \u201cConnect\u201d."
+      subtitle="This opens a device list by your URL bar. Select your controller in the list, then click “Connect”."
       stepperMode={stepperMode}
       showNext={state.mode !== null}
       onExit={exit}
       content={
         <div className="PanelContent GridSpan6Center GridSmSpan4Center GridXsSpanFull">
+          {state.flashError && (
+            <ErrorContent>{state.flashError}</ErrorContent>
+          )}
           <div className="PanelTopButtonRow">
             <Button
               variant="secondary"
-              initialFocus
-              onClick={() => dispatch({ type: 'verify-allow' })}
+              initialFocus={!verifying}
+              disabled={verifying}
+              onClick={allowVerify}
             >
               Allow Chrome to verify
             </Button>
@@ -78,7 +90,7 @@ function VerifyStep() {
             src={verifyDialogSrc()}
             alt={VERIFY_ALT}
             tipText={VERIFY_TIP}
-            helpText="No compatible devices found? Make sure your controller has been charged for 30 minutes and you\u2019re using a USB data cable, then try again."
+            helpText="No compatible devices found? Make sure your controller has been charged for 30 minutes and you’re using a USB data cable, then try again."
             aspectRatio={1.9722650231124808}
           />
         </div>

@@ -1,6 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import Button from '../../components/core/Button';
 import DialogImageWithTipAndHelpText from '../../components/core/DialogImageWithTipAndHelpText';
+import ErrorContent from '../../components/ErrorContent';
+import ProgressBar from '../../components/core/ProgressBar';
 import StepScreen from '../../components/StepScreen';
 import { installDialogSrc } from '../../assets/locale-assets';
 import { useFlasher } from '../../state/FlasherContext';
@@ -21,12 +23,18 @@ const INSTALL_TIP =
   '\u201cSP Blank RT Family\u201d.';
 
 /**
- * Step 4 (reference `Bk`/`Ck`). There is no Next button, as in the reference —
- * "Allow Chrome to install" is the WebUSB stub and advances to the done screen.
+ * Step 4 (reference `Bk`/`Ck`). There is no Next button, as in the reference.
+ * This screen is the continuation of the flash that started on the Download
+ * step: while the install phase is running, the content shows the firmware
+ * upload progress (reference `Ih("progress-bar", "Installation progress",
+ * progress)`) and the bottom bar is hidden. When idle, "Allow Chrome to
+ * install" re-runs the flash (reference `click:selectController`), which
+ * also serves as the retry after a failed flash.
  */
 function InstallStep() {
-  const { state, dispatch } = useFlasher();
+  const { state, startFlash } = useFlasher();
   const navigate = useNavigate();
+  const installing = state.flashPhase !== 'idle';
 
   return (
     <StepScreen
@@ -34,26 +42,45 @@ function InstallStep() {
       title={state.mode === 'bruce' ? 'Install Bluetooth mode' : 'Install & enable Wi-Fi mode'}
       subtitle={'One more time \u2014 select your controller in the Chrome device list, then click \u201cConnect\u201d.\nInstallation will start automatically, and should only take a minute.'}
       showNext={false}
+      showBottomBar={!installing}
       onExit={() => navigate('/')}
       content={
-        <div className="PanelContent GridSpan6Center GridSmSpanFull GridXsSpanFull">
-          <div className="PanelTopButtonRow">
-            <Button
-              variant="secondary"
-              initialFocus
-              onClick={() => dispatch({ type: 'install-finish' })}
-            >
-              Allow Chrome to install
-            </Button>
+        installing ? (
+          <div className="PanelContent GridSpan6Center GridSmSpanFull GridXsSpanFull">
+            <div className="LoadingContent">
+              <ProgressBar
+                id="progress-bar"
+                value={state.flashProgress ?? undefined}
+                aria-label="Installation progress"
+              />
+              <div className="LoadingText">
+                <label className="Major" htmlFor="progress-bar">
+                  {state.mode === 'bruce'
+                    ? 'Installing Bluetooth mode update. Don’t unplug your controller.'
+                    : 'Installing Wi-Fi mode. Don’t unplug your controller.'}
+                </label>
+              </div>
+            </div>
           </div>
-          <DialogImageWithTipAndHelpText
-            src={installDialogSrc()}
-            alt={INSTALL_ALT}
-            tipText={INSTALL_TIP}
-            helpText="No compatible device found? Make sure your controller is plugged in and\u00a0try\u00a0again."
-            aspectRatio={1.9722650231124808}
-          />
-        </div>
+        ) : (
+          <div className="PanelContent GridSpan6Center GridSmSpanFull GridXsSpanFull">
+            {state.flashError && (
+              <ErrorContent>{state.flashError}</ErrorContent>
+            )}
+            <div className="PanelTopButtonRow">
+              <Button variant="secondary" initialFocus onClick={startFlash}>
+                Allow Chrome to install
+              </Button>
+            </div>
+            <DialogImageWithTipAndHelpText
+              src={installDialogSrc()}
+              alt={INSTALL_ALT}
+              tipText={INSTALL_TIP}
+              helpText="No compatible device found? Make sure your controller is plugged in and try again."
+              aspectRatio={1.9722650231124808}
+            />
+          </div>
+        )
       }
     />
   );

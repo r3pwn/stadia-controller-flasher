@@ -27,7 +27,7 @@ export { HidDeviceDisconnectedError } from './errors';
 export { verifyController } from './verify';
 export type { VerifyOutcome } from './verify';
 export { flashController } from './flash';
-export type { FlashOutcome, FlashOptions } from './flash';
+export type { FlashOutcome, FlashOptions, FlashPhase } from './flash';
 export type {
   Mode,
   HwTier,
