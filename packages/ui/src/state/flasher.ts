@@ -25,6 +25,8 @@ export interface FlasherState {
   /** APP_CONFIG.Ja — the ToS dialog checkbox (reset when the dialog opens) */
   termsAccepted: boolean;
   termsDialogOpen: boolean;
+  /** The "Reset your controller and start over" dialog (reference `Ei`/`Fi`) */
+  resetDialogOpen: boolean;
   step: Step;
   verifyPhase: VerifyPhase;
   /** The verification result, kept for the flash (serial + tier) */
@@ -42,6 +44,7 @@ export const initialState: FlasherState = {
   agreedToTerms: false,
   termsAccepted: false,
   termsDialogOpen: false,
+  resetDialogOpen: false,
   step: 'mode-select',
   verifyPhase: 'plug-in',
   verified: null,
@@ -61,6 +64,14 @@ export type FlasherAction =
   | { type: 'agree-to-terms' }
   // closeDialog
   | { type: 'close-terms-dialog' }
+  // selectControllerUsbDevice found a locked controller — the reference
+  // "Reset your controller and start over" dialog (`Ei` with a mode, `Fi` for a mode check)
+  | { type: 'show-reset-dialog' }
+  | { type: 'close-reset-dialog' }
+  // connectController: rm() — start over from the Verify step
+  | { type: 'start-over' }
+  // enterSdpMode — continue to the Unlock step
+  | { type: 'enter-sdp-mode' }
   // verifyController: Y(Oj, { C })
   | { type: 'verify-continue' }
   // verifyController resolved with a usable result — store serial + tier, advance to Unlock
@@ -116,6 +127,14 @@ export function flasherReducer(
       };
     case 'close-terms-dialog':
       return { ...state, termsDialogOpen: false, termsAccepted: false };
+    case 'show-reset-dialog':
+      return { ...state, resetDialogOpen: true };
+    case 'close-reset-dialog':
+      return { ...state, resetDialogOpen: false };
+    case 'start-over':
+      return { ...rm(state, state.mode), resetDialogOpen: false };
+    case 'enter-sdp-mode':
+      return { ...state, resetDialogOpen: false, step: 'unlock' };
     case 'verify-continue':
       return { ...state, verifyPhase: 'allow' };
     case 'verify-success':

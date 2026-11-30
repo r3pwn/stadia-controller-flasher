@@ -69,9 +69,6 @@ function describeVerifyFailure(result: VerifyOutcome): string {
       return `This controller can\u2019t be updated with this firmware (its serial number starts with ${result.prefix}).`;
     case 'low-battery':
       return `The controller\u2019s battery is too low to update (${result.batteryLevel}%). Charge it for 30 minutes, then try again.`;
-    case 'not-oem-mode':
-    case 'not-oem-mode-no-mode':
-      return 'The controller is not in the right mode. Unlock it, then try again.';
     case 'gotham':
       return 'Your controller is already running the latest firmware.';
     case 'up-to-date':
@@ -110,6 +107,10 @@ export function FlasherProvider({ children, initialAction }: FlasherProviderProp
         serialNumber: result.serialNumber,
         tier: result.tier,
       });
+      return;
+    }
+    if (result.type === 'not-oem-mode' || result.type === 'not-oem-mode-no-mode') {
+      dispatch({ type: 'show-reset-dialog' });
       return;
     }
     dispatch({ type: 'verify-error', message: describeVerifyFailure(result) });

@@ -11,6 +11,7 @@ import DownloadStep from './flasher/DownloadStep';
 import InstallStep from './flasher/InstallStep';
 import DoneStep from './flasher/DoneStep';
 import TermsDialog from './flasher/TermsDialog';
+import ResetDialog from './flasher/ResetDialog';
 
 function FlasherView() {
   const { state } = useFlasher();
@@ -42,6 +43,7 @@ function FlasherView() {
     <>
       {screen}
       <TermsDialog />
+      <ResetDialog />
     </>
   );
 }
