@@ -7,9 +7,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "pnpm --filter stadia-ui dev",
-    "build": "pnpm --filter @stadia/webusb --filter stadia-ui build",
+    "build": "pnpm --filter @stadia/webusb-flash --filter stadia-ui build",
     "preview": "pnpm --filter stadia-ui preview",
-    "typecheck": "pnpm --filter @stadia/webusb --filter stadia-ui typecheck",
+    "typecheck": "pnpm --filter @stadia/webusb-flash --filter stadia-ui typecheck",
     "storybook": "pnpm --filter @stadia/react-ui storybook",
     "build:storybook": "pnpm --filter @stadia/react-ui build-storybook",
     "serve:reference": "ssl-serve --ssl ./reference/stadia.google.com/controller",

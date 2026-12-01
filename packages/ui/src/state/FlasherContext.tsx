@@ -6,8 +6,9 @@ import {
   type Dispatch,
   type ReactNode,
 } from 'react';
-import { flashController, verifyController } from '@stadia/webusb';
-import type { VerifyOutcome } from '@stadia/webusb';
+import { flashController, verifyController } from '@stadia/webusb-flash';
+import type { VerifyOutcome } from '@stadia/webusb-flash';
+import { FIRMWARE_BASE, FIRMWARE_LIST, FLASHLOADER } from '../firmware';
 import {
   flasherReducer,
   initialState,
@@ -120,10 +121,21 @@ export function FlasherProvider({ children, initialAction }: FlasherProviderProp
     const { mode, verified } = stateRef.current;
     if (mode !== 'bruce') return;
     dispatch({ type: 'flash-start' });
+    // The flash library is generic, so the app owns the firmware selection
+    // (the `pvt` fallback mirrors the old library behaviour when
+    // verification was skipped).
+    const tier = verified?.tier ?? 'pvt';
+    if (!verified?.tier) {
+      console.warn(
+        'The verification step was skipped. This may result in the wrong firmware being flashed to DVT controllers.',
+      );
+    }
     try {
       const result = await flashController({
         mode: 'bruce',
-        tier: verified?.tier,
+        flashloader: FLASHLOADER,
+        firmware: FIRMWARE_LIST[`bruce_${tier}`],
+        firmwareBase: FIRMWARE_BASE,
         serialNumber: verified?.serialNumber,
         onProgress: (progress) =>
           dispatch({ type: 'flash-progress', progress }),

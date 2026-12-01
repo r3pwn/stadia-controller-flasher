@@ -2,10 +2,10 @@
 //
 // Mirrors the reference APP_CONFIG + action map (selectBruce/checkMode/
 // agreeToTerms/verifyController/selectControllerUsbDevice). The Verify and
-// Download steps drive the real @stadia/webusb device calls (the async
+// Download steps drive the real @stadia/webusb-flash device calls (the async
 // wrappers live in FlasherContext); this reducer only tracks their results.
 
-import type { Mode, HwTier, FlashPhase } from '@stadia/webusb';
+import type { Mode, HwTier, FlashPhase } from '@stadia/webusb-flash';
 
 export type Step =
   | 'mode-select'

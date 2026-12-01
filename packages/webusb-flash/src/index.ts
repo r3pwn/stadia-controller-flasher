@@ -1,11 +1,5 @@
 export { DEVICE_IDS } from './device-ids';
-export {
-  FIRMWARE_LIST,
-  BUILD_NUMBERS,
-  FIRMWARE_BASE,
-  getFirmwareURL,
-  getFirmwareForMode,
-} from './firmware';
+export { BUILD_NUMBERS, getFirmwareURL } from './firmware';
 export {
   BOOTABLE_MAGIC,
   MCU_TYPES,

@@ -1,4 +1,4 @@
-# @stadia/webusb
+# @stadia/webusb-flash
 
 The WebUSB / WebHID device layer for the Stadia Controller flasher, ported
 from the reference implementation at
@@ -17,11 +17,14 @@ those outcomes as screens.
 - `flashController(options)` — the flash step: request a HID device and
   dispatch to the SDP/flashloader path (8137/309) or the full firmware
   upload path (5538/115), confirming the flash by re-reading the build
-  number once the controller reboots.
+  number once the controller reboots. The flashloader and firmware images
+  are supplied by the caller (`options.flashloader` / `options.firmware`,
+  as URL paths or raw bytes, with an optional `options.firmwareBase`).
 - `ControllerHidConnection` — the low-level WebHID report protocol (command /
   data / SDP reports, memory read/write/erase, MCU and flash detection).
-- Firmware image inspection (`inspectFirmwareImage`) and the firmware
-  manifest (`FIRMWARE_LIST`, `BUILD_NUMBERS`, `getFirmwareURL`).
+- Firmware image inspection (`inspectFirmwareImage`) and image fetching
+  (`getFirmwareURL`, with a shared fetch cache) plus the build-number
+  reference data (`BUILD_NUMBERS`).
 
 ## Browser support
 

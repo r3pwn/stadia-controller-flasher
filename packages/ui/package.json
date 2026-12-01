@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@stadia/react-ui": "workspace:*",
-    "@stadia/webusb": "workspace:*",
+    "@stadia/webusb-flash": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"

@@ -1,8 +1,8 @@
 import { ControllerHidConnection, requestHidDevice } from './hid';
 import { findStadiaUsbDevice, readFirmwareBuild } from './usb';
-import { getFirmwareURL, getFirmwareForMode, BUILD_NUMBERS } from './firmware';
+import { getFirmwareURL, BUILD_NUMBERS } from './firmware';
 import { HidDeviceDisconnectedError } from './errors';
-import type { FirmwareBuild, HwTier, ProgressCallback } from './types';
+import type { FirmwareBuild, ProgressCallback } from './types';
 
 /**
  * The coarse phase of a flash, so a UI that splits the flash across a
@@ -25,10 +25,20 @@ export type FlashOutcome =
   | { type: 'skipped-verification' };
 
 export interface FlashOptions {
-  /** The target firmware family to flash. */
+  /** The target firmware family to flash (drives the post-flash build check). */
   mode: FirmwareBuild;
-  /** The hardware tier from verification, used to pick the firmware image. */
-  tier?: HwTier;
+  /**
+   * The SDP/flashloader image to upload. Either a URL path (resolved relative
+   * to `firmwareBase`) or the raw image bytes.
+   */
+  flashloader: string | ArrayBuffer;
+  /**
+   * The firmware image to upload. Either a URL path (resolved relative to
+   * `firmwareBase`) or the raw image bytes.
+   */
+  firmware: string | ArrayBuffer;
+  /** Base URL prepended when `flashloader` / `firmware` are path strings. */
+  firmwareBase?: string;
   /** The serial number from verification, used to confirm the flash. */
   serialNumber?: string;
   /** Progress (0-100) during the firmware upload. */
@@ -72,6 +82,18 @@ export async function flashController(options: FlashOptions): Promise<FlashOutco
 }
 
 /**
+ * Resolve an image given as a URL path (fetched and cached via
+ * `getFirmwareURL`) or as raw bytes.
+ */
+function resolveImage(
+  image: string | ArrayBuffer,
+  base?: string,
+): Promise<ArrayBuffer> {
+  if (typeof image !== 'string') return Promise.resolve(image);
+  return getFirmwareURL(image, base);
+}
+
+/**
  * Upload the SDP/flashloader image and let the controller pull the firmware
  * (reference `getFlashloader`, for the 8137/309 device).
  */
@@ -81,11 +103,18 @@ async function uploadFlashloader(
 ): Promise<FlashOutcome> {
   try {
     options.onPhase?.('download');
-    const flashloader = await getFirmwareURL('restricted_ivt_flashloader.bin');
+    // The firmware fetch runs in parallel with the flashloader upload so the
+    // image is ready for the controller to pull.
+    const flashloaderPromise = resolveImage(
+      options.flashloader,
+      options.firmwareBase,
+    );
+    const firmwarePromise = resolveImage(options.firmware, options.firmwareBase);
+    const flashloader = await flashloaderPromise;
     console.log('flashloader image is ' + flashloader.byteLength + ' bytes');
     await Promise.all([
       connection.uploadSdpImage(flashloader),
-      getFirmwareForMode(options.mode, options.tier),
+      firmwarePromise,
       new Promise((resolve) => setTimeout(resolve, 2000)),
     ]);
     options.onPhase?.('install');
@@ -110,7 +139,7 @@ async function uploadFirmware(
   try {
     options.onPhase?.('download');
     const expectedBuild = BUILD_NUMBERS[options.mode];
-    const firmware = await getFirmwareForMode(options.mode, options.tier);
+    const firmware = await resolveImage(options.firmware, options.firmwareBase);
     console.log('Firmware image is ' + firmware.byteLength + ' bytes');
     options.onPhase?.('install');
     await connection.uploadFirmware(firmware, (p) =>
