@@ -6,7 +6,7 @@ from the reference implementation at
 
 This package is a pure, UI-free library: it talks to the controller over
 WebUSB (verification) and WebHID (flashing) and returns discriminated
-outcome objects. The UI package (`stadia-ui`) is responsible for rendering
+outcome objects. The UI package (`@stadia/webflasher`) is responsible for rendering
 those outcomes as screens.
 
 ## What it does
@@ -34,7 +34,7 @@ outcome objects rather than throwing for the expected control-flow branches.
 
 ## Consuming from the UI
 
-The `stadia-ui` package depends on this package via `workspace:*`. Because it
+The `@stadia/webflasher` package depends on this package via `workspace:*`. Because it
 ships raw TypeScript (`"main": "src/index.ts"`), Vite transpiles it on the
 fly and `tsc` type-checks it through the `types` field — there is no
 separate build artifact.

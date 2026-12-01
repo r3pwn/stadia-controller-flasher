@@ -12,7 +12,7 @@ The utility is automatically built and hosted on github pages at this address ht
 
 ## Run it locally
 
-This is a [pnpm](https://pnpm.io) workspace. The UI lives in `packages/ui` and the WebUSB/WebHID device layer in `packages/webusb-flash`.
+This is a [pnpm](https://pnpm.io) workspace. The UI lives in `apps/webflasher` and the WebUSB/WebHID device layer in `packages/webusb-flash`.
 
 Install all dependencies by typing in `pnpm install`.
 

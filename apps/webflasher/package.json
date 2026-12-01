@@ -1,5 +1,5 @@
 {
-  "name": "stadia-ui",
+  "name": "@stadia/webflasher",
   "version": "0.1.0",
   "private": true,
   "description": "Google Stadia Controller flasher — UI",
