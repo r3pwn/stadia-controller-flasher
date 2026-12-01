@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Button, DialogImageWithTipAndHelpText, ProgressBar } from '@stadia/react-ui';
+import { Button, HelpText, ProgressBar, RoundedImage, Tip } from '@stadia/react-ui';
 import ErrorContent from '../../components/ErrorContent';
 import StepScreen from '../../components/StepScreen';
 import { installDialogSrc } from '../../assets/locale-assets';
@@ -70,13 +70,19 @@ function InstallStep() {
                 Allow Chrome to install
               </Button>
             </div>
-            <DialogImageWithTipAndHelpText
-              src={installDialogSrc()}
-              alt={INSTALL_ALT}
-              tipText={INSTALL_TIP}
-              helpText="No compatible device found? Make sure your controller is plugged in and try again."
-              aspectRatio={1.9722650231124808}
-            />
+            <div className="DialogImageWithTipAndHelpText">
+              <div className="DialogImageWithTip">
+                <RoundedImage
+                  src={installDialogSrc()}
+                  alt={INSTALL_ALT}
+                  aspectRatio={1.9722650231124808}
+                />
+                <Tip icon="info">{INSTALL_TIP}</Tip>
+              </div>
+              <HelpText>
+                No compatible device found? Make sure your controller is plugged in and try again.
+              </HelpText>
+            </div>
           </div>
         )
       }

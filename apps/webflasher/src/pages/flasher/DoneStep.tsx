@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Button, ButtonStack, DialogImageWithTipAndHelpText } from '@stadia/react-ui';
+import { Button, ButtonStack, RoundedImage, Tip } from '@stadia/react-ui';
 import StepScreen from '../../components/StepScreen';
 import finishBluetooth from '../../assets/Finish_Bluetooth_enabled.svg';
 import { useFlasher } from '../../state/FlasherContext';
@@ -35,13 +35,16 @@ function DoneStep() {
       onExit={() => navigate('/')}
       content={
         <div className="PanelContent GridSpan6Center GridSmSpanFull GridXsSpanFull">
-          <DialogImageWithTipAndHelpText
-            src={finishBluetooth}
-            tipIcon="lightbulb"
-            tipText={DONE_TIP}
-            alt={DONE_ALT}
-            aspectRatio={1.9722650231124808}
-          />
+          <div className="DialogImageWithTipAndHelpText">
+            <div className="DialogImageWithTip">
+              <RoundedImage
+                src={finishBluetooth}
+                alt={DONE_ALT}
+                aspectRatio={1.9722650231124808}
+              />
+              <Tip icon="lightbulb">{DONE_TIP}</Tip>
+            </div>
+          </div>
           <ButtonStack className="GridSpan4Center GridSmSpan4Center GridXsSpanFull">
             <Button
               variant="stadiasecondary"

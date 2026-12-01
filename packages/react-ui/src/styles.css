@@ -24,7 +24,7 @@
   }
 }
 
-.PanelContent .DialogImageWithTipAndHelpText {
+.DialogImageWithTipAndHelpText {
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-box;
@@ -45,7 +45,7 @@
   gap: 18px
 }
 
-.PanelContent .DialogImageWithTipAndHelpText .DialogImageWithTip {
+.DialogImageWithTip {
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-box;
@@ -66,14 +66,7 @@
   gap: 4px
 }
 
-.PanelContent .DialogImageWithTipAndHelpText .DialogImageWithTip .DialogImage {
-  border: 1px solid #444746;
-  border-radius: 24px 24px 6px 6px;
-  box-shadow: 0 15px 60px rgba(0, 0, 0, .2);
-  max-width: 100%
-}
-
-.PanelContent .DialogImageWithTipAndHelpText .DialogImageWithTip .DialogTip {
+.DialogTip {
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-box;
@@ -99,7 +92,7 @@
   border-radius: 6px 6px 24px 24px
 }
 
-.PanelContent .DialogImageWithTipAndHelpText .DialogImageWithTip .DialogTip .DialogTipContent {
+.DialogTipContent {
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-box;
@@ -120,8 +113,7 @@
   gap: 16px
 }
 
-.PanelContent .DialogImageWithTipAndHelpText .DialogImageWithTip .DialogTip .DialogTipContent .DialogTipIcon {
-  font-family: Google Symbols;
+.DialogTipIcon {
   font-style: normal;
   font-weight: 400;
   font-size: 20px;
@@ -130,7 +122,7 @@
   height: 20px
 }
 
-.PanelContent .DialogImageWithTipAndHelpText .DialogImageWithTip .DialogTip .DialogTipContent .DialogTipText {
+.DialogTipText {
   font-family: Google Sans Text;
   font-style: normal;
   font-weight: 400;
@@ -140,7 +132,7 @@
   color: #c4c7c5
 }
 
-.PanelContent .DialogImageWithTipAndHelpText .DialogHelpText {
+.DialogHelpText {
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-box;
@@ -1122,7 +1114,7 @@
   gap: 4px
 }
 
-.StandaloneDiagram {
+.RoundedImage {
   background-color: rgba(14, 14, 15, .7);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);

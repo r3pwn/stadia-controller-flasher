@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import StandaloneDiagram from './StandaloneDiagram';
+import RoundedImage from './RoundedImage';
 
 const meta = {
-  title: 'Components/StandaloneDiagram',
-  component: StandaloneDiagram,
-} satisfies Meta<typeof StandaloneDiagram>;
+  title: 'Components/RoundedImage',
+  component: RoundedImage,
+} satisfies Meta<typeof RoundedImage>;
 
 export default meta;
 

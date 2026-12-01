@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button, DialogImageWithTipAndHelpText, StandaloneDiagram } from '@stadia/react-ui';
+import { Button, HelpText, RoundedImage, Tip } from '@stadia/react-ui';
 import ErrorContent from '../../components/ErrorContent';
 import StepScreen from '../../components/StepScreen';
 import { verifyDialogSrc } from '../../assets/locale-assets';
@@ -50,7 +50,7 @@ function VerifyStep() {
         onExit={exit}
         content={
           <div className="PanelContent GridSpan6Center GridSmSpan4Center GridXsSpanFull">
-            <StandaloneDiagram
+            <RoundedImage
               src={plugInDiagram}
               alt="A Stadia Controller with an arrow indicating that you plug the USB cable into the USB port on the top of the controller."
               aspectRatio={1.3333333333333333}
@@ -84,13 +84,19 @@ function VerifyStep() {
               Allow Chrome to verify
             </Button>
           </div>
-          <DialogImageWithTipAndHelpText
-            src={verifyDialogSrc()}
-            alt={VERIFY_ALT}
-            tipText={VERIFY_TIP}
-            helpText="No compatible devices found? Make sure your controller has been charged for 30 minutes and you’re using a USB data cable, then try again."
-            aspectRatio={1.9722650231124808}
-          />
+          <div className="DialogImageWithTipAndHelpText">
+            <div className="DialogImageWithTip">
+              <RoundedImage
+                src={verifyDialogSrc()}
+                alt={VERIFY_ALT}
+                aspectRatio={1.9722650231124808}
+              />
+              <Tip icon="info">{VERIFY_TIP}</Tip>
+            </div>
+            <HelpText>
+              No compatible devices found? Make sure your controller has been charged for 30 minutes and you’re using a USB data cable, then try again.
+            </HelpText>
+          </div>
         </div>
       }
     />
