@@ -161,6 +161,12 @@
   color: #8e918f
 }
 
+.IconBase {
+  font-family: Google Symbols;
+  font-style: normal;
+  font-weight: 400
+}
+
 .ButtonStack {
   display: -webkit-box;
   display: -webkit-flex;

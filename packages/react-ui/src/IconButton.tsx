@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import Icon from './Icon';
 
 export interface IconButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -9,9 +10,7 @@ export interface IconButtonProps
 const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
   ({ icon, children, ...rest }, ref) => (
     <button ref={ref} {...rest} className="IconButton">
-      <span className="Icon" aria-hidden="true">
-        {icon}
-      </span>
+      <Icon ligature={icon} className="Icon" aria-hidden="true" />
       {children}
     </button>
   ),

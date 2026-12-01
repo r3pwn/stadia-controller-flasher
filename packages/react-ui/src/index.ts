@@ -11,6 +11,7 @@ export { default as ControllerButton } from './ControllerButton';
 export { default as Dialog } from './Dialog';
 export { default as DialogImageWithTipAndHelpText } from './DialogImageWithTipAndHelpText';
 export { default as FaqItem } from './FaqItem';
+export { default as Icon } from './Icon';
 export { default as IconButton } from './IconButton';
 export { default as InstructionCard } from './InstructionCard';
 export { default as KeyThingCard } from './KeyThingCard';
