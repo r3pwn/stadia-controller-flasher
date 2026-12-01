@@ -7,9 +7,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "pnpm --filter @stadia/webflasher dev",
-    "build": "pnpm --filter @stadia/webusb-flash --filter @stadia/webflasher build",
+    "build": "pnpm --filter @stadia/react-ui --filter @stadia/webusb-flash --filter @stadia/webflasher build",
     "preview": "pnpm --filter @stadia/webflasher preview",
-    "typecheck": "pnpm --filter @stadia/webusb-flash --filter @stadia/webflasher typecheck",
+    "typecheck": "pnpm --filter @stadia/react-ui --filter @stadia/webusb-flash --filter @stadia/webflasher typecheck",
     "storybook": "pnpm --filter @stadia/react-ui storybook",
     "build:storybook": "pnpm --filter @stadia/react-ui build-storybook",
     "serve:reference": "ssl-serve --ssl ./reference/stadia.google.com/controller",
