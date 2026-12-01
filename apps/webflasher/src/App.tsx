@@ -87,9 +87,22 @@ function Shell() {
   );
 }
 
+/**
+ * The basename (subpath) the app is served under. Derived from
+ * `document.baseURI`, the stable URL of the HTML file, so it works whether
+ * the site is served from a domain root (dev) or a subpath (GitHub Pages).
+ * `document.baseURI` does not change on client-side navigation, unlike
+ * `window.location.pathname`.
+ */
+function getBasename() {
+  const { pathname } = new URL(document.baseURI);
+  // "/" -> "" and "/stadia-controller-flasher/" -> "/stadia-controller-flasher"
+  return pathname.replace(/\/$/, '');
+}
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={getBasename()}>
       <Shell />
     </BrowserRouter>
   );

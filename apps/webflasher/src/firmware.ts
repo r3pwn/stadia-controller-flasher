@@ -10,8 +10,12 @@ export const FIRMWARE_LIST: Record<string, string> = {
     'ota.316382.stable-channel.gotham-pvt-b.da986392604309ea67eab5fa84f747e955f2875c.bin',
 };
 
-/** Base URL firmware / flashloader images are fetched from. */
-export const FIRMWARE_BASE = '/data/';
+/**
+ * Base URL firmware / flashloader images are fetched from. Relative to the
+ * app base so the built site works from a subpath (e.g. GitHub Pages).
+ * The images live in `public/data/` and are fetched relative to the page.
+ */
+export const FIRMWARE_BASE = `${import.meta.env.BASE_URL}data/`;
 
 /** The SDP/flashloader image the controller pulls the firmware with. */
 export const FLASHLOADER = 'restricted_ivt_flashloader.bin';
