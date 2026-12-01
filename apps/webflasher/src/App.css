@@ -2167,3 +2167,7 @@ input[type=checkbox i]:not(:checked) {
     margin-top: 36px
   }
 }
+
+.DialogImageWithTip .RoundedImage {
+  max-width: 100%
+}
