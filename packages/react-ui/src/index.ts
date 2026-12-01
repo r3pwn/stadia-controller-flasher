@@ -15,10 +15,10 @@ export { default as HelpText } from './HelpText';
 export { default as Icon } from './Icon';
 export { default as IconButton } from './IconButton';
 export { default as InstructionCard } from './InstructionCard';
+export { default as InstructionalImage } from './InstructionalImage';
 export { default as KeyThingCard } from './KeyThingCard';
 export { default as ProgressBar } from './ProgressBar';
 export { default as ProgressCircle } from './ProgressCircle';
-export { default as RoundedImage } from './RoundedImage';
 export { default as Scrim } from './Scrim';
 export { default as Tip } from './Tip';
 

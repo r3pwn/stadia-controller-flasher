@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import RoundedImage from './RoundedImage';
+import InstructionalImage from './InstructionalImage';
+import Tip from './Tip';
 
 const meta = {
-  title: 'Components/RoundedImage',
-  component: RoundedImage,
-} satisfies Meta<typeof RoundedImage>;
+  title: 'Components/InstructionalImage',
+  component: InstructionalImage,
+} satisfies Meta<typeof InstructionalImage>;
 
 export default meta;
 
@@ -25,4 +26,19 @@ export const Default: Story = {
 
 export const WithAspectRatio: Story = {
   args: { src: placeholder, alt: 'Controller being plugged in', aspectRatio: 16 / 9 },
+};
+
+export const WithTip: Story = {
+  args: {
+    src: placeholder,
+    alt: 'Allow Chrome to access the controller',
+    aspectRatio: 14 / 9,
+  },
+  render: (args) => (
+    <InstructionalImage {...args}>
+      <Tip icon="info">
+        The controller name should include “SP Blank RT Family”.
+      </Tip>
+    </InstructionalImage>
+  ),
 };

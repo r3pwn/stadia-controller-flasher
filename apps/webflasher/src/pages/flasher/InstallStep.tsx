@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Button, HelpText, ProgressBar, RoundedImage, Tip } from '@stadia/react-ui';
+import { Button, HelpText, InstructionalImage, ProgressBar, Tip } from '@stadia/react-ui';
 import ErrorContent from '../../components/ErrorContent';
 import StepScreen from '../../components/StepScreen';
 import { installDialogSrc } from '../../assets/locale-assets';
@@ -72,12 +72,13 @@ function InstallStep() {
             </div>
             <div className="DialogImageWithTipAndHelpText">
               <div className="DialogImageWithTip">
-                <RoundedImage
+                <InstructionalImage
                   src={installDialogSrc()}
                   alt={INSTALL_ALT}
                   aspectRatio={1.9722650231124808}
-                />
-                <Tip icon="info">{INSTALL_TIP}</Tip>
+                >
+                  <Tip icon="info">{INSTALL_TIP}</Tip>
+                </InstructionalImage>
               </div>
               <HelpText>
                 No compatible device found? Make sure your controller is plugged in and try again.

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Button, HelpText, RoundedImage, Tip } from '@stadia/react-ui';
+import { Button, HelpText, InstructionalImage, Tip } from '@stadia/react-ui';
 import ErrorContent from '../../components/ErrorContent';
 import LoadingContent from '../../components/LoadingContent';
 import StepScreen from '../../components/StepScreen';
@@ -79,12 +79,13 @@ function DownloadStep() {
             </div>
             <div className="DialogImageWithTipAndHelpText">
               <div className="DialogImageWithTip">
-                <RoundedImage
+                <InstructionalImage
                   src={downloadDialogSrc()}
                   alt={DOWNLOAD_ALT}
                   aspectRatio={1.9722650231124808}
-                />
-                <Tip icon="info">{DOWNLOAD_TIP}</Tip>
+                >
+                  <Tip icon="info">{DOWNLOAD_TIP}</Tip>
+                </InstructionalImage>
               </div>
               <HelpText>
                 No compatible devices found? The controller may still be locked. Go back to the Unlock step and try again.
