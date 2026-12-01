@@ -6,6 +6,7 @@
 export { default as ActionCard } from './ActionCard';
 export { default as Button } from './Button';
 export { default as ButtonStack } from './ButtonStack';
+export { default as Card } from './Card';
 export { default as CardIcon } from './CardIcon';
 export { default as ControllerButton } from './ControllerButton';
 export { default as Dialog } from './Dialog';

@@ -58,3 +58,15 @@ export const WithRichTitle: Story = {
   },
   render: (args) => row(<InstructionCard {...args} />),
 };
+
+/** `iconIsText` renders the icon slot as plain text (e.g. a step number). */
+export const StepNumber: Story = {
+  args: {
+    icon: '1',
+    iconIsText: true,
+    title: 'Unplug your controller to power it off',
+    metatext:
+      'If it turns on again, hold the Stadia button for 4 seconds to power it off.',
+  },
+  render: (args) => row(<InstructionCard {...args} />),
+};

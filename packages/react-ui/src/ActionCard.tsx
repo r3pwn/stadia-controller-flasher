@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
+import Card from './Card';
 import CardIcon from './CardIcon';
 
 export interface ActionCardProps {
   title: string;
   /** Google Symbols ligature, e.g. "usb" */
   icon?: string;
+  /** Render the icon as plain text (e.g. a step number) instead of a glyph. */
+  iconIsText?: boolean;
   metatext?: ReactNode;
   /** Optional time chip, e.g. "~2 minutes" */
   time?: string;
@@ -16,17 +19,22 @@ export interface ActionCardProps {
 function ActionCard({
   title,
   icon,
+  iconIsText = false,
   metatext,
   time,
   timeAriaLabel,
   bottom,
 }: ActionCardProps) {
   return (
-    <div className="ActionCard">
+    <Card variant="ActionCard">
       <div className="IconAndText">
         {icon && (
           <div className="Icon" aria-hidden="true">
-            <CardIcon symbol>{icon}</CardIcon>
+            {iconIsText ? (
+              <span className="CardIcon symbol">{icon}</span>
+            ) : (
+              <CardIcon symbol>{icon}</CardIcon>
+            )}
           </div>
         )}
         <div className="Text">
@@ -49,7 +57,7 @@ function ActionCard({
           {bottom}
         </div>
       )}
-    </div>
+    </Card>
   );
 }
 

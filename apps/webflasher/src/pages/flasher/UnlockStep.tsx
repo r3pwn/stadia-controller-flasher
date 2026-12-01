@@ -28,6 +28,7 @@ function UnlockStep() {
         >
           <InstructionCard
             icon="1"
+            iconIsText
             diagramSrc={unlockUnplug}
             diagramAlt="A Stadia Controller with the USB cord being unplugged out of the controller’s USB port."
             title="Unplug your controller to power it off"
@@ -35,6 +36,7 @@ function UnlockStep() {
           />
           <InstructionCard
             icon="2"
+            iconIsText
             diagramSrc={unlockOptionPlug}
             diagramAlt="A Stadia Controller with the Menu button being held down, while a USB cord is being plugged into the controller’s USB port. The menu button is the top-left button on the front face of the controller, closest to the directional pad."
             title={
@@ -54,6 +56,7 @@ function UnlockStep() {
           />
           <InstructionCard
             icon="3"
+            iconIsText
             diagramSrc={unlockFourButtons}
             diagramAlt="A plugged-in Stadia Controller with the Menu button, the Google Assistant button, the A button, and the Y button indicated. The menu button is the top-left oval button on the front face of the controller, closest to the directional pad. The circular Google Assistant button is just below and slightly to the right of the Menu button. The circular A and Y buttons are on the right side of the front face of the controller in a diamond formation with 2 other circular buttons, 4 buttons total. In this formation, the Y button is the top button, and the A button is the bottom button."
             title={

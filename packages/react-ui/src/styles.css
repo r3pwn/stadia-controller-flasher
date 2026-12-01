@@ -536,7 +536,7 @@
   gap: 12px
 }
 
-.ActionCard {
+.Card {
   display: -webkit-box;
   display: -webkit-flex;
   display: -moz-box;
@@ -549,24 +549,27 @@
   -moz-box-direction: normal;
   -ms-flex-direction: column;
   flex-direction: column;
-  -webkit-box-align: stretch;
-  -webkit-align-items: stretch;
-  -moz-box-align: stretch;
-  -ms-flex-align: stretch;
-  align-items: stretch;
   -webkit-box-pack: justify;
   -webkit-justify-content: space-between;
   -moz-box-pack: justify;
   -ms-flex-pack: justify;
   justify-content: space-between;
-  padding: 24px;
-  gap: 40px;
   background: rgba(30, 30, 32, .7);
   border: 1px solid rgba(68, 71, 70, .5);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .1);
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   border-radius: 16px
+}
+
+.ActionCard {
+  -webkit-box-align: stretch;
+  -webkit-align-items: stretch;
+  -moz-box-align: stretch;
+  -ms-flex-align: stretch;
+  align-items: stretch;
+  padding: 24px;
+  gap: 40px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .1)
 }
 
 @media screen and (min-width:1920px) {
@@ -603,7 +606,6 @@
 }
 
 .ActionCard .IconAndText .Icon .CardIcon {
-  font-family: Google Symbols;
   font-style: normal;
   font-weight: 400;
   font-size: 32px;
@@ -786,36 +788,14 @@
 }
 
 .InstructionCard {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -moz-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -webkit-flex-direction: column;
-  -moz-box-orient: vertical;
-  -moz-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
   -webkit-box-align: start;
   -webkit-align-items: flex-start;
   -moz-box-align: start;
   -ms-flex-align: start;
   align-items: flex-start;
-  -webkit-box-pack: justify;
-  -webkit-justify-content: space-between;
-  -moz-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
   padding: 32px 24px 24px;
   gap: 24px;
-  background: rgba(30, 30, 32, .7);
-  border: 1px solid rgba(68, 71, 70, .5);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
-  -webkit-backdrop-filter: blur(25px);
-  backdrop-filter: blur(25px);
-  border-radius: 16px
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .1)
 }
 
 .InstructionCard .IconAndInstruction {
@@ -971,23 +951,6 @@
 }
 
 .KeyThingCard {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -moz-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-  -webkit-flex-direction: column;
-  -moz-box-orient: vertical;
-  -moz-box-direction: normal;
-  -ms-flex-direction: column;
-  flex-direction: column;
-  -webkit-box-pack: justify;
-  -webkit-justify-content: space-between;
-  -moz-box-pack: justify;
-  -ms-flex-pack: justify;
-  justify-content: space-between;
   -webkit-box-align: stretch;
   -webkit-align-items: stretch;
   -moz-box-align: stretch;
@@ -995,12 +958,7 @@
   align-items: stretch;
   padding: 24px;
   gap: 32px;
-  background: rgba(30, 30, 32, .7);
-  border: 1px solid rgba(68, 71, 70, .5);
   box-shadow: 0 12px 30px rgba(0, 0, 0, .1);
-  -webkit-backdrop-filter: blur(25px);
-  backdrop-filter: blur(25px);
-  border-radius: 16px;
   -webkit-box-flex: 1;
   -webkit-flex: 1 1 50px;
   -moz-box-flex: 1;
@@ -1067,7 +1025,6 @@
 }
 
 .KeyThingCard .IconAndText .Icon .CardIcon {
-  font-family: Google Symbols;
   font-style: normal;
   font-weight: 400;
   font-size: 24px;

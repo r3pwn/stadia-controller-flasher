@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
+import Card from './Card';
 import CardIcon from './CardIcon';
 
 export interface InstructionCardProps {
   /** Google Symbols ligature, e.g. "usb" */
   icon?: string;
+  /** Render the icon as plain text (e.g. a step number) instead of a glyph. */
+  iconIsText?: boolean;
   /** Image URL (e.g. an imported SVG) shown in the DiagramAndMeta row */
   diagramSrc?: string;
   diagramAlt?: string;
@@ -15,6 +18,7 @@ export interface InstructionCardProps {
 
 function InstructionCard({
   icon,
+  iconIsText = false,
   diagramSrc,
   diagramAlt,
   title,
@@ -22,10 +26,15 @@ function InstructionCard({
   metatext,
 }: InstructionCardProps) {
   return (
-    <div className="InstructionCard">
+    <Card variant="InstructionCard">
       <div className="IconAndInstruction">
         <div className="Icon">
-          {icon && <CardIcon>{icon}</CardIcon>}
+          {icon &&
+            (iconIsText ? (
+              <span className="CardIcon">{icon}</span>
+            ) : (
+              <CardIcon>{icon}</CardIcon>
+            ))}
         </div>
         <h2 className="InstructionText" aria-label={titleAriaLabel}>
           {title}
@@ -37,7 +46,7 @@ function InstructionCard({
         )}
         <div className="MetaText">{metatext}</div>
       </div>
-    </div>
+    </Card>
   );
 }
 
