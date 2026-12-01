@@ -1,6 +1,6 @@
 # Stadia Controller Flasher
 
-This repository retains an original backup of the Stadia Controller flasher utility sitting at https://stadia.google.com/controller/, the repository aims to have a web-based flasher to be able to revert the Stadia controller to its original Gotham firmware (Wi-Fi enabled).
+This is an attempt at a React-based recreation of the original [Stadia Flash Tool](https://stadia.google.com/controller/). It reimplements the web-based flasher used to update the Stadia controller's firmware, including reverting it to the original Gotham firmware (Wi-Fi enabled).
 
 ## Disclaimer
 
@@ -51,5 +51,6 @@ Credits to all contributors, listed on the [Contributor tab](https://github.com/
 - /u/debianite
 - /u/madushan1000
 - /u/parkerlreed
+- Luigi Mannoni <hello@luigimannoni.com>
 
 For the initial research, fetching all hidden Firmware files and general knowledge.
